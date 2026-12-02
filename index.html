@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLASSO, application de gestion de l'école primaire ivoirienne</title>
+<meta name="description" content="KLASSO aide directeurs, enseignants, conseillers pédagogiques et équipes de l'IEPP à tenir l'appel, les fiches de cours, les évaluations et les bulletins de visite. Elle marche sans connexion.">
+<meta name="theme-color" content="#0F4A33">
+<!-- Aperçu de partage (WhatsApp, Facebook) : adresse absolue du site. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://klasso-corporation.github.io/klasso-corporation/">
+<meta property="og:title" content="KLASSO, application de gestion de l'école primaire ivoirienne">
+<meta property="og:description" content="Pour le directeur, l'enseignant, le conseiller pédagogique et l'IEPP : l'appel, les fiches de cours, les évaluations et les bulletins de visite, avec ou sans Internet.">
+<meta property="og:image" content="https://klasso-corporation.github.io/klasso-corporation/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Les deux personnages de KLASSO, un enseignant et une enseignante, à côté du logo de l'application">
+<link rel="icon" type="image/png" href="icone.png">
+<style>
+:root{
+  --creme:#FAF7F0; --sable:#F1EDE0; --menthe:#E3ECE2;
+  --vert:#0F4A33; --vert-clair:#8FB39F; --orange:#E8750A; --orange-txt:#9F4600;
+  --texte:#1D2B25; --discret:#4B5A52; --bg:var(--creme);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--texte);font:1.0625rem/1.65 var(--sans);overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--vert);text-underline-offset:3px}
+a:hover{color:#06301f}
+:focus-visible{outline:3px solid var(--orange-txt);outline-offset:3px;border-radius:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--vert);color:#fff;padding:8px 14px;z-index:9}
+.skip:focus{left:8px}
+h1,h2,h3{font-family:var(--serif);color:var(--vert);line-height:1.18;margin:0;font-weight:700}
+h1{font-size:clamp(2rem,7.5vw,3.4rem)}
+h2{font-size:clamp(1.65rem,5.5vw,2.4rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em}
+.eyebrow{font:700 .8rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--orange-txt);margin:0 0 .7rem}
+
+/* en-tête */
+.top{border-bottom:1px solid #E1DCCB}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--vert);font:800 1.25rem/1 var(--sans);letter-spacing:.04em}
+.marque img{border-radius:10px}
+.top nav a{font-weight:600;font-size:.95rem;text-decoration:none;color:var(--vert);padding:8px 0}
+.top nav a+a{margin-left:16px}
+.top nav .sec{display:none}
+
+/* accueil */
+.hero{padding:36px 0 44px}
+.hero .wrap{display:grid;gap:28px}
+.hero p.lead{font-size:1.15rem;max-width:34em;margin:1rem 0 0;color:var(--texte)}
+.hero .pilote{font-size:.95rem;color:var(--discret);margin:.9rem 0 0}
+.hero figure{margin:0}
+.choix{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--vert)}
+.choix a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:14px 4px;border-bottom:1px solid #D9D3BF;text-decoration:none;color:var(--texte);min-height:56px}
+.choix b{font:700 1.15rem/1.25 var(--serif);color:var(--vert)}
+.choix span{grid-column:1;font-size:.93rem;color:var(--discret);line-height:1.4}
+.choix a::after{content:"\2192";grid-column:2;grid-row:1/3;font-size:1.4rem;color:var(--orange-txt)}
+.choix a:hover{background:var(--sable)}
+
+
+/* mascottes et bulles */
+.bulle{position:relative;background:var(--creme);color:var(--vert);border:3px solid var(--vert);border-radius:18px;padding:9px 14px;font-weight:700;line-height:1.3;font-size:1rem;margin:0}
+.bulle::after{content:"";position:absolute;width:15px;height:15px;background:var(--creme);border:solid var(--vert);border-width:0 3px 3px 0}
+.bulle.bas::after{left:50%;margin-left:-8px;bottom:-10px;transform:rotate(45deg)}
+.bulle.gauche::after{left:-10px;bottom:20px;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.metier.inverse .bulle,.metier.inverse .bulle::after{background:#fff}
+.duo-masc{display:flex;gap:10px;align-items:flex-end;justify-content:center;margin:0;background:var(--menthe);border-radius:20px;padding:26px 10px 0;overflow:hidden}
+.duo-masc .m{flex:1;max-width:250px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.duo-masc img{width:100%;max-width:200px}
+.parle{display:flex;align-items:flex-end;gap:12px;margin-top:22px;max-width:30em}
+.parle img{flex:none;width:78px;height:auto}
+.parle .bulle{flex:1;margin-bottom:26px}
+
+/* sections par métier */
+.metier{padding:56px 0;scroll-margin-top:0}
+.metier.inverse{--bg:var(--sable);background:var(--sable)}
+.metier .wrap{display:grid;gap:26px;grid-template-areas:"tete" "scene" "jour"}
+.tete{grid-area:tete}
+.tete p{font-size:1.15rem;max-width:30em;margin:.9rem 0 0}
+.scene{grid-area:scene;margin:0}
+.scene .cadre{background:var(--menthe);border-radius:20px;padding:26px 16px 0;display:flex;justify-content:center;align-items:flex-end;gap:14px;overflow:hidden}
+.metier.inverse .scene .cadre{background:#DDE8DC}
+.scene img{width:100%;max-width:262px;margin-bottom:-34px;filter:drop-shadow(0 10px 16px rgba(15,74,51,.25))}
+.scene .cadre.duo img{width:calc(50% - 7px);max-width:215px}
+.scene figcaption{font-size:.88rem;color:var(--discret);margin-top:10px}
+.jour{grid-area:jour;list-style:none;margin:0;padding:0 0 0 24px;border-left:2px solid var(--vert-clair)}
+.jour li{position:relative;padding:0 0 22px;max-width:40em}
+.jour li:last-child{padding-bottom:0}
+.jour li::before{content:"";position:absolute;left:-32px;top:.2em;width:14px;height:14px;border-radius:50%;background:var(--orange);border:3px solid var(--bg)}
+.jour b{display:block;font:700 .8rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-txt);margin-bottom:2px}
+.jour li span{display:block}
+
+/* trajet d'un bulletin */
+.trajet{margin:0;list-style:none;padding:0;counter-reset:t}
+.trajet li{counter-increment:t;position:relative;padding:0 0 22px 58px;min-height:44px}
+.trajet li:last-child{padding-bottom:0}
+.trajet li::before{content:counter(t);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--vert);color:#fff;font:700 1.1rem/40px var(--serif);text-align:center}
+.trajet li::after{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;background:var(--vert-clair)}
+.trajet li:last-child::after{display:none}
+.trajet strong{display:block;font-family:var(--serif);color:var(--vert);font-size:1.1rem;line-height:1.3}
+.panneau{background:var(--menthe);border-radius:20px;padding:26px 20px}
+.metier.inverse .panneau{background:#fff;border:1px solid #DDD7C3}
+.panneau h3{margin-bottom:18px}
+.panneau .renvoi{margin:20px 0 0;padding-top:16px;border-top:1px dashed var(--vert-clair);font-size:.95rem;color:var(--discret)}
+
+/* pour tous */
+.tous{padding:56px 0}
+.tous .wrap{display:grid;gap:30px}
+.tous dl{margin:26px 0 0}
+.tous dt{font:700 1.15rem/1.3 var(--serif);color:var(--vert);margin-top:22px}
+.tous dt:first-child{margin-top:0}
+.tous dd{margin:4px 0 0;max-width:36em}
+.tous .scene{grid-area:auto}
+.tous .scene .cadre{background:var(--menthe)}
+
+/* vidéo */
+.video{padding:48px 0;background:var(--vert);color:#F4F1E6}
+.video h2{color:#fff}
+.video p{max-width:34em}
+.video a{color:#FFD9B0}
+.video video{width:100%;max-width:760px;aspect-ratio:16/9;background:#06301f;border-radius:14px;margin-top:20px;display:block}
+
+/* télécharger */
+.dl{padding:60px 0}
+.dl .intro{max-width:36em;margin:.9rem 0 28px}
+.etats{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.etats li{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #D9D3BF;border-radius:16px;padding:20px}
+.etats .qui{font:700 .8rem/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--discret);margin:0 0 4px}
+.etats h3{margin-bottom:6px}
+.etats p{margin:0 0 14px;font-size:.97rem}
+.etats .bouton{margin-top:auto}
+.pastille{display:inline-block;font:700 .78rem/1 var(--sans);padding:6px 10px;border-radius:99px;background:#FCE8D2;color:var(--orange-txt);margin-bottom:12px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:700 1rem/1 var(--sans);border:2px solid var(--vert);background:var(--vert);color:#fff;text-decoration:none;width:100%}
+.bouton[disabled]{background:#ECE8DA;border-color:#CFC9B4;color:#5B655F;cursor:not-allowed}
+.note{margin:26px 0 0;padding:16px 18px;border-left:4px solid var(--orange);background:var(--sable);max-width:44em;font-size:.98rem}
+
+/* pied */
+footer{background:var(--vert);color:#EDEFE6;padding:40px 0 48px;font-size:.95rem}
+footer .wrap{display:grid;gap:22px}
+footer .indep{font-size:1.02rem;max-width:36em;margin:0;border-top:3px solid var(--orange);padding-top:14px;color:#fff}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:5px 0}
+footer .petit{margin:0;color:#C9D6CC}
+
+@media (min-width:700px){
+  .etats{grid-template-columns:repeat(3,1fr)}
+  .top nav .sec{display:inline}
+  .choix{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--vert);gap:0}
+  .choix a{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;border-bottom:0;border-right:1px solid #D9D3BF;padding:18px 18px 18px 16px;height:100%;align-content:stretch}
+  .choix li:first-child a{padding-left:0}
+  .choix li:last-child a{border-right:0}
+  .choix a::after{grid-column:1;grid-row:auto;margin-top:10px}
+}
+@media (min-width:900px){
+  .wrap{padding:0 32px}
+  body{font-size:1.125rem}
+  .hero{padding:56px 0 40px}
+  .hero .wrap{grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+  .hero .intro-bloc{grid-column:1}
+  .hero figure{grid-column:2;grid-row:1}
+  .hero .choix{grid-column:1/-1}
+  .metier{padding:80px 0}
+  .metier .wrap{grid-template-columns:1.05fr .95fr;column-gap:64px;row-gap:30px;grid-template-areas:"tete scene" "jour scene";align-items:start}
+  .metier.inverse .wrap{grid-template-areas:"scene tete" "scene jour"}
+  .scene{position:sticky;top:24px}
+  .scene .cadre{padding-top:34px}
+  .scene img{max-width:290px}
+  .scene .cadre.duo img{max-width:230px}
+  .tous .wrap{grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .video .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;align-items:center}
+  .video video{margin-top:0}
+  .jour li::before{left:-32px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="#"><img src="icone.png" width="40" height="40" alt="">KLASSO</a>
+    <nav aria-label="Navigation principale">
+      <a class="sec" href="#pour-tous">Pour tous</a>
+      <a href="#telecharger">Télécharger</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<section class="hero" aria-labelledby="titre">
+  <div class="wrap">
+    <div class="intro-bloc">
+      <p class="eyebrow">Application de gestion de l'école primaire ivoirienne</p>
+      <h1 id="titre">Qui êtes-vous à l'école&nbsp;?</h1>
+      <p class="lead">KLASSO range le travail de l'école primaire : l'appel, les fiches de cours, les évaluations, les bulletins de visite. Chacun y trouve ce qui le concerne, sur son téléphone, avec ou sans Internet.</p>
+      <p class="pilote">KLASSO est en pilote dans l'IEPP Saioua 1.</p>
+    </div>
+    <figure class="duo-masc">
+      <div class="m">
+        <p class="bulle bas">Entrez, la classe est ouverte&nbsp;!</p>
+        <img src="mascotte_homme.webp" width="288" height="432" alt="Le personnage de KLASSO, un enseignant, sourit et salue.">
+      </div>
+      <div class="m">
+        <p class="bulle bas">Allez, on fait l'appel&nbsp;?</p>
+        <img src="mascotte_femme.webp" width="288" height="432" alt="Le personnage de KLASSO, une enseignante, sourit et salue.">
+      </div>
+    </figure>
+    <ul class="choix" aria-label="Choisissez votre métier">
+      <li><a href="#directeur"><b>Vous êtes directeur</b><span>Classes, élèves, visa des fiches</span></a></li>
+      <li><a href="#enseignant"><b>Vous êtes enseignant</b><span>Appel, fiches de cours, notes</span></a></li>
+      <li><a href="#conseiller"><b>Vous êtes conseiller pédagogique</b><span>Visites de classe et bulletins</span></a></li>
+      <li><a href="#iepp"><b>Vous travaillez à l'IEPP</b><span>Service Pédagogie, Inspecteur</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DIRECTEUR ============ -->
+<section class="metier" id="directeur" aria-labelledby="t-dir">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">Directeur d'école</p>
+      <h2 id="t-dir">Vous êtes directeur</h2>
+      <p>Vous suivez l'école entière et vous visez le travail de vos enseignants.</p>
+      <div class="parle">
+        <img src="mascotte_homme.webp" width="288" height="432" loading="lazy" alt="Le personnage de KLASSO, en directeur.">
+        <p class="bulle gauche">Fiche bien faite&nbsp;? Visa. À revoir&nbsp;? Je renvoie avec un mot.</p>
+      </div>
+    </div>
+    <figure class="scene">
+      <div class="cadre duo">
+        <img src="ecran_directeur.webp" width="354" height="690" loading="lazy" alt="Accueil du directeur dans KLASSO : nombre de classes, d'enseignants, d'élèves, et les raccourcis Classes, État des classes, Rapports de fréquentation, Évaluations.">
+        <img src="ecran_classe.webp" width="354" height="690" loading="lazy" alt="Liste des élèves de la classe CE2 A avec la moyenne de chacun.">
+      </div>
+      <figcaption>Accueil du directeur et liste d'une classe. Données de démonstration.</figcaption>
+    </figure>
+    <ol class="jour">
+      <li><b>Le matin</b><span>Vous ouvrez KLASSO, même sans Internet. L'accueil donne le nombre de classes, d'enseignants et d'élèves de l'école, et la présence du jour.</span></li>
+      <li><b>À la rentrée</b><span>Vous créez les classes et inscrivez les élèves un par un, ou vous importez la liste d'une classe depuis un fichier Excel. L'année suivante, un assistant prépare les classes du niveau supérieur.</span></li>
+      <li><b>Quand un enseignant s'inscrit</b><span>Sa demande arrive dans «&nbsp;Valider mes enseignants&nbsp;». Vous l'acceptez ou vous la refusez.</span></li>
+      <li><b>Dans la semaine</b><span>Les fiches de cours et les évaluations de vos enseignants vous parviennent. Vous les lisez, vous les visez et vous écrivez une appréciation. Le visa s'imprime sur le PDF.</span></li>
+      <li><b>Dès qu'il y a du réseau</b><span>Les données de l'école sont sauvegardées toutes seules. Le conseiller du secteur et l'IEPP voient les effectifs, sans le nom d'aucun élève.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ENSEIGNANT ============ -->
+<section class="metier inverse" id="enseignant" aria-labelledby="t-ens">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">Enseignant</p>
+      <h2 id="t-ens">Vous êtes enseignant</h2>
+      <p>Vous préparez, vous faites classe, vous notez. KLASSO fait les calculs et garde les papiers.</p>
+      <div class="parle">
+        <img src="mascotte_femme.webp" width="288" height="432" loading="lazy" alt="Le personnage de KLASSO, en enseignante.">
+        <p class="bulle gauche">Je saisis les notes, l'appli fait les moyennes.</p>
+      </div>
+    </div>
+    <figure class="scene">
+      <div class="cadre duo">
+        <img src="ecran_fiche.webp" width="354" height="690" loading="lazy" alt="Fiche de cours de CE2 A, discipline Français, avec la mention «Visée le 05/10/2026» et l'appréciation du directeur.">
+        <img src="ecran_resultats.webp" width="354" height="690" loading="lazy" alt="Résultats d'une composition : moyenne de la classe, taux de réussite, note la plus haute et la plus basse, répartition des notes.">
+      </div>
+      <figcaption>Une fiche de cours visée et les résultats d'une composition. Données de démonstration.</figcaption>
+    </figure>
+    <ol class="jour">
+      <li><b>Avant la classe</b><span>Vous remplissez votre fiche de cours sur le téléphone et vous l'envoyez à votre directeur pour visa.</span></li>
+      <li><b>En classe</b><span>Vous faites l'appel et vous notez les absents.</span></li>
+      <li><b>Après une composition</b><span>Vous saisissez les notes. KLASSO calcule la moyenne de la classe, le taux de réussite, la répartition des notes, les garçons et les filles, et le rang de chaque élève. Rien à refaire à la main.</span></li>
+      <li><b>Quand le directeur a visé</b><span>La fiche porte la mention «&nbsp;Visée le…&nbsp;» et son appréciation. Vous l'imprimez en PDF ou vous exportez les résultats vers Excel.</span></li>
+      <li><b>Quand le réseau revient</b><span>Ce que vous avez fait sur votre téléphone rejoint l'école sans que vous ayez rien à faire.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CONSEILLER ============ -->
+<section class="metier" id="conseiller" aria-labelledby="t-cp">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">Conseiller pédagogique</p>
+      <h2 id="t-cp">Vous êtes conseiller pédagogique</h2>
+      <p>Vous allez d'école en école. Votre bulletin de visite se remplit sur place, et il suit son chemin sans papier.</p>
+      <div class="parle">
+        <img src="mascotte_homme.webp" width="288" height="432" loading="lazy" alt="Le personnage de KLASSO, en conseiller.">
+        <p class="bulle gauche">Un bulletin de visite&nbsp;? Je le remplis sur place.</p>
+      </div>
+    </div>
+    <figure class="scene">
+      <div class="cadre">
+        <img src="ecran_conseiller.webp" width="354" height="690" loading="lazy" alt="Accueil du conseiller pédagogique : écoles du secteur, état des classes, validation des directeurs, accès des directeurs.">
+      </div>
+      <figcaption>Accueil du conseiller pédagogique. Données de démonstration.</figcaption>
+    </figure>
+    <ol class="jour">
+      <li><b>En début de mois</b><span>Vous ouvrez la liste des écoles de votre secteur, vous validez les directeurs qui viennent de s'inscrire et vous suivez les effectifs. Aucun nom d'élève n'apparaît.</span></li>
+      <li><b>Dans la classe</b><span>Pendant la visite, vous remplissez le bulletin sur votre téléphone : développement de compétences, soutien ou bulletin général. Sur chaque ligne, un guide vous propose la note d'après les indicateurs que vous cochez.</span></li>
+      <li><b>À la fin de la visite</b><span>L'enseignant lit et approuve le bulletin sur son téléphone, ou il signe du doigt sur le vôtre s'il n'a pas de compte. L'école n'est pas encore inscrite&nbsp;? Vous la saisissez à la main.</span></li>
+      <li><b>Le soir</b><span>Vous relisez, vous validez et vous téléchargez le PDF. Vos brouillons restent sur le téléphone, puis sont sauvegardés.</span></li>
+      <li><b>En fin de mois</b><span>Vous soumettez vos bulletins du mois à l'IEPP, puis vous envoyez votre fiche de suivi du mois.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ IEPP ============ -->
+<section class="metier inverse" id="iepp" aria-labelledby="t-iepp">
+  <div class="wrap">
+    <div class="tete">
+      <p class="eyebrow">IEPP</p>
+      <h2 id="t-iepp">Vous travaillez à l'IEPP</h2>
+      <p>Service Pédagogie, Inspecteur, agent RH, point focal ASER : chacun voit ce qui relève de sa fonction, et rien de plus.</p>
+      <div class="parle">
+        <img src="mascotte_femme.webp" width="288" height="432" loading="lazy" alt="Le personnage de KLASSO, au Service Pédagogie.">
+        <p class="bulle gauche">Les bulletins arrivent chez nous d'abord. On regarde, puis on transmet.</p>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="panneau">
+        <h3>Le trajet d'un bulletin de visite</h3>
+        <ol class="trajet">
+          <li><strong>Le conseiller soumet</strong>Ses bulletins du mois partent vers l'IEPP, avec sa fiche de suivi.</li>
+          <li><strong>Le Service Pédagogie analyse</strong>Il transmet à l'Inspecteur, un bulletin ou plusieurs d'un coup, ou il renvoie au conseiller en écrivant le motif.</li>
+          <li><strong>L'Inspecteur vise</strong>Il lit ce qui lui est transmis et signe. Son visa s'imprime sur le PDF.</li>
+        </ol>
+        <p class="renvoi">Un bulletin renvoyé revient chez le conseiller, qui le corrige puis le soumet de nouveau.</p>
+      </div>
+    </div>
+    <ol class="jour">
+      <li><b>Au Service Pédagogie</b><span>Les bulletins de visite et les fiches de suivi des conseillers arrivent d'abord chez vous, classés par mois et par secteur. Vous pouvez tout télécharger d'un coup, pour un secteur ou pour l'IEPP entier.</span></li>
+      <li><b>À l'Inspecteur</b><span>Vous ne voyez que ce que le Service Pédagogie vous a transmis. Vous lisez, vous visez avec votre signature. Vous pouvez aussi rédiger vos propres bulletins de visite.</span></li>
+      <li><b>Pour connaître l'IEPP</b><span>L'Inspecteur et l'agent RH consultent, en lecture seule, les écoles, les classes, les effectifs et le personnel de chaque secteur, et les exportent vers Excel. Aucun nom d'élève.</span></li>
+      <li><b>Pour le suivi PNAPAS</b><span>Le point focal ASER suit les niveaux des élèves aux trois passages de test, secteur par secteur.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ POUR TOUS ============ -->
+<section class="tous" id="pour-tous" aria-labelledby="t-tous">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Quel que soit votre métier</p>
+      <h2 id="t-tous">Ce qui est vrai pour tout le monde</h2>
+      <div class="parle">
+        <img src="mascotte_femme.webp" width="288" height="432" loading="lazy" alt="Le personnage de KLASSO, en enseignante.">
+        <p class="bulle gauche">Allez, on révise&nbsp;! Un peu chaque jour.</p>
+      </div>
+      <dl>
+        <dt>Sans connexion</dt>
+        <dd>Tout s'ouvre et se remplit sans Internet. La sauvegarde se fait toute seule dès que le téléphone retrouve du réseau.</dd>
+        <dt>Pas de compte pour les élèves</dt>
+        <dd>Les élèves sont inscrits par l'école. Ils n'ont ni compte ni mot de passe.</dd>
+        <dt>Des comptes validés</dt>
+        <dd>Chaque compte est validé avant usage : l'enseignant par son directeur, le directeur par son conseiller pédagogique.</dd>
+        <dt>Une bibliothèque hors ligne</dt>
+        <dd>Les circulaires, guides et formulaires publiés par l'administrateur se téléchargent une fois et se lisent ensuite sans réseau.</dd>
+        <dt>KLASSO ACADÉMIE</dt>
+        <dd>Un espace d'entraînement aux concours professionnels de la fonction publique : logique et statut général. Chaque question donne tout de suite la bonne réponse et son explication.</dd>
+      </dl>
+    </div>
+    <figure class="scene" style="position:static;margin:0">
+      <div class="cadre">
+        <img src="ecran_academie.webp" width="354" height="690" loading="lazy" alt="Écran de KLASSO ACADÉMIE : niveau, objectif de la semaine, défi quotidien, compétition et partie rapide.">
+      </div>
+      <figcaption>KLASSO ACADÉMIE.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ VIDÉO ============ -->
+<section class="video" id="video" aria-labelledby="t-video">
+  <div class="wrap">
+    <div>
+      <h2 id="t-video">Voir l'application en vidéo</h2>
+      <p>Une présentation courte de l'application. Les données montrées sont fictives.</p>
+      <p><a href="https://armson2009.github.io/klasso-public/videos/">Toutes les vidéos</a></p>
+    </div>
+    <video controls playsinline preload="none" poster="https://armson2009.github.io/klasso-public/presentation/affiche.jpg">
+      <source src="https://armson2009.github.io/klasso-public/presentation/klasso_presentation.mp4" type="video/mp4">
+      Votre navigateur ne lit pas la vidéo.
+    </video>
+  </div>
+</section>
+
+<!-- ============ TÉLÉCHARGER ============ -->
+<section class="dl" id="telecharger" aria-labelledby="t-dl">
+  <div class="wrap">
+    <p class="eyebrow">Télécharger</p>
+    <h2 id="t-dl">Où trouver KLASSO</h2>
+    <p class="intro">La publication dans les magasins d'applications est en cours. Les boutons ci-dessous seront activés dès que chaque version sera disponible.</p>
+
+    <!--
+      POUR ACTIVER UN BOUTON, une fois l'application publiée :
+      1. Remplacer le <button class="bouton" disabled ...> par
+         <a class="bouton" href="ADRESSE_DU_MAGASIN">Télécharger sur Google Play</a>
+         (Google Play : https://play.google.com/store/apps/details?id=com.armson.klasso ;
+          Microsoft Store et App Store : adresse fournie à la publication).
+      2. Changer la pastille « Bientôt » en « Disponible » (ou la supprimer).
+      Tant que le magasin n'a pas publié l'application, laisser le bouton grisé.
+    -->
+    <ul class="etats">
+      <li>
+        <p class="qui">Android</p>
+        <h3>Google Play</h3>
+        <span class="pastille">Bientôt</span>
+        <p>Pour les téléphones et tablettes Android (7.0 ou plus récent).</p>
+        <button class="bouton" type="button" disabled aria-disabled="true">Google Play, bientôt</button>
+      </li>
+      <li>
+        <p class="qui">Windows</p>
+        <h3>Microsoft Store</h3>
+        <span class="pastille">Bientôt</span>
+        <p>Pour l'ordinateur du directeur ou de l'IEPP.</p>
+        <button class="bouton" type="button" disabled aria-disabled="true">Microsoft Store, bientôt</button>
+      </li>
+      <li>
+        <p class="qui">iPhone</p>
+        <h3>App Store</h3>
+        <span class="pastille">À venir</span>
+        <p>La version iPhone viendra plus tard.</p>
+        <button class="bouton" type="button" disabled aria-disabled="true">App Store, à venir</button>
+      </li>
+    </ul>
+    <p class="note"><strong>Pour vous connecter,</strong> il faut un compte validé par l'administrateur. Inscrivez-vous dans l'application : votre demande est ensuite examinée.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="indep">KLASSO est une application indépendante, sans lien officiel avec le ministère, la DRENA ou l'IEPP.</p>
+    <ul>
+      <li>Contact : <a href="mailto:klassocorporation@gmail.com">klassocorporation@gmail.com</a></li>
+      <li><a href="https://armson2009.github.io/klasso-public/">Politique de confidentialité</a></li>
+      <li><a href="https://armson2009.github.io/klasso-public/suppression-compte.html">Suppression du compte</a></li>
+    </ul>
+    <p class="petit">Éditeur : KLASSO Corporation (Armel TRA).</p>
+  </div>
+</footer>
+</body>
+</html>
