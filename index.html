@@ -139,6 +139,7 @@ p{margin:0 0 1em}
 .etats .bouton{margin-top:auto}
 .pastille{display:inline-block;font:700 .78rem/1 var(--sans);padding:6px 10px;border-radius:99px;background:#FCE8D2;color:var(--orange-txt);margin-bottom:12px}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;font:700 1rem/1 var(--sans);border:2px solid var(--vert);background:var(--vert);color:#fff;text-decoration:none;width:100%}
+.pastille.ok{background:#DDF1E4;color:#0F5A32}
 .bouton[disabled]{background:#ECE8DA;border-color:#CFC9B4;color:#5B655F;cursor:not-allowed}
 .note{margin:26px 0 0;padding:16px 18px;border-left:4px solid var(--orange);background:var(--sable);max-width:44em;font-size:.98rem}
 
@@ -394,7 +395,7 @@ footer .petit{margin:0;color:#C9D6CC}
   <div class="wrap">
     <p class="eyebrow">Télécharger</p>
     <h2 id="t-dl">Où trouver KLASSO</h2>
-    <p class="intro">La publication dans les magasins d'applications est en cours. Les boutons ci-dessous seront activés dès que chaque version sera disponible.</p>
+    <p class="intro">La version Windows est disponible sur le Microsoft Store. Les autres boutons seront activés dès que chaque version sera publiée.</p>
 
     <!--
       POUR ACTIVER UN BOUTON, une fois l'application publiée :
@@ -416,9 +417,9 @@ footer .petit{margin:0;color:#C9D6CC}
       <li>
         <p class="qui">Windows</p>
         <h3>Microsoft Store</h3>
-        <span class="pastille">Bientôt</span>
-        <p>Pour l'ordinateur du directeur ou de l'IEPP.</p>
-        <button class="bouton" type="button" disabled aria-disabled="true">Microsoft Store, bientôt</button>
+        <span class="pastille ok">Disponible</span>
+        <p>Pour l'ordinateur du directeur ou de l'IEPP (Windows 10 ou 11).</p>
+        <a class="bouton" href="https://apps.microsoft.com/detail/9nzmcgl5trfl">Télécharger sur le Microsoft Store</a>
       </li>
       <li>
         <p class="qui">iPhone</p>
